@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Web;
 using System.Collections.Generic;
 using System.Text;
@@ -179,7 +179,7 @@ namespace ServicioNotificaciones
         /// <summary>
         /// Genera las notificaciones
         /// </summary>
-        /// <returns>Estado del resultado de la operacion de la generaciÛn de las notificaciones</returns>
+        /// <returns>Estado del resultado de la operacion de la generaci√≥n de las notificaciones</returns>
         private LogStatus GenerarNotificacionesDeSuscripciones(EntityContext entityContext, LoggingService loggingService, RedisCacheWrapper redisCacheWrapper, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
         {
             LogStatus estadoProceso = LogStatus.NoGenerado;
@@ -215,8 +215,8 @@ namespace ServicioNotificaciones
 
                     foreach (Suscripcion susc in GestorSuscripciones.ListaSuscripciones.Values)
                     {
-                        //Obtenemos la fecha a partir de la cual si tiene boletin, es el boletÌn actual.
-                        //Para las suscripciones semanales, el boletÌn se generar· los lunes
+                        //Obtenemos la fecha a partir de la cual si tiene boletin, es el bolet√≠n actual.
+                        //Para las suscripciones semanales, el bolet√≠n se generar√° los lunes
                         if (susc.Tipo != TipoSuscripciones.Comunidades)
                         {
                             continue;
@@ -276,7 +276,7 @@ namespace ServicioNotificaciones
                 catch (Exception ex)
                 {
                     estadoProceso = LogStatus.Error;
-                    loggingService.GuardarLog("\r\n\tError al generar el boletÌn para el perfil '" + perfilID.ToString() + "'.\r\n\tError:" + ex.Message + "\r\n\tTraza:" + ex.StackTrace, mlogger);
+                    loggingService.GuardarLog("\r\n\tError al generar el bolet√≠n para el perfil '" + perfilID.ToString() + "'.\r\n\tError:" + ex.Message + "\r\n\tTraza:" + ex.StackTrace, mlogger);
 
                     continue;
                 }
@@ -294,7 +294,7 @@ namespace ServicioNotificaciones
             {
                 UtilIdiomas utilIdiomas = new UtilIdiomas(pIdentidad.Persona.FilaPersona.Idioma, pIdentidad.Clave, loggingService, entityContext, mConfigService, redisCacheWrapper, mLoggerFactory.CreateLogger<UtilIdiomas>(), mLoggerFactory);
 
-                //comprobar si una SUSCRIPCI”N tiene boletin generado a partir de una fecha
+                //comprobar si una SUSCRIPCI√ìN tiene boletin generado a partir de una fecha
                 SuscripcionCN suscripcionCN = new SuscripcionCN(entityContext, loggingService, mConfigService, servicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<SuscripcionCN>(), mLoggerFactory);
                 bool tieneBoletinGenerado = suscripcionCN.TienePerfilBoletinPosteriorAFecha(pSuscripcion.Clave, pFecha);
 
@@ -326,7 +326,7 @@ namespace ServicioNotificaciones
                     pSuscripcion.FilaSuscripcion.UltimoEnvio = DateTime.Now;
                     //Guardamos el ultimo score que enviamos
                     pSuscripcion.FilaSuscripcion.ScoreUltimoEnvio = score;
-                    //TODO Javier øse ha borrado en .net 5?
+                    //TODO Javier ¬øse ha borrado en .net 5?
                     //new ActualizarConjuntoCN().GuardarDatosSuscripcion(pSuscripcion.GestorSuscripcion.SuscripcionDW, null);
 
                     GestionNotificaciones gestorNot = new GestionNotificaciones(new DataWrapperNotificacion(), loggingService, entityContext, mConfigService, servicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<GestionNotificaciones>(), mLoggerFactory);
@@ -350,7 +350,7 @@ namespace ServicioNotificaciones
             }
             catch (Exception ex)
             {
-                loggingService.GuardarLog("\r\n\tError al generar el boletÌn para la identidad '" + pIdentidad.Clave.ToString() + "'.\r\n\tError:" + ex.Message + "\r\n\tTraza:" + ex.StackTrace, mlogger);
+                loggingService.GuardarLog("\r\n\tError al generar el bolet√≠n para la identidad '" + pIdentidad.Clave.ToString() + "'.\r\n\tError:" + ex.Message + "\r\n\tTraza:" + ex.StackTrace, mlogger);
 
                 return LogStatus.Error;
             }
@@ -451,7 +451,7 @@ namespace ServicioNotificaciones
                         short diaSemana = (short)DateTime.Today.DayOfWeek;
                         if (diaSemana.Equals((short)DayOfWeek.Sunday))
                         {
-                            //el Domingo en la enumeraciÛn es el 0 y BD ser· el 7, siendo el 1 el Lunes en BD
+                            //el Domingo en la enumeraci√≥n es el 0 y BD ser√° el 7, siendo el 1 el Lunes en BD
                             diaSemana = 7;
                         }
                         mListaPerfiles = identCN.ObtenerListaPerfilesIDConSuscripcionPorProyectos(diaSemana);
@@ -463,7 +463,7 @@ namespace ServicioNotificaciones
                 catch (Exception)
                 {
                     int intentosRestantes = 5 - NumeroIntentosCarga;
-                    loggingService.GuardarLog("Se han producido errores al intentar cargar datos. Puede producirse si el servidor sql server est· inactivo.\r\n\t Se volver· a intentar pasados 1:30 minutos.(QUEDAN " + intentosRestantes.ToString() + " INTENTOS)", mlogger);
+                    loggingService.GuardarLog("Se han producido errores al intentar cargar datos. Puede producirse si el servidor sql server est√° inactivo.\r\n\t Se volver√° a intentar pasados 1:30 minutos.(QUEDAN " + intentosRestantes.ToString() + " INTENTOS)", mlogger);
 
                     Thread.Sleep(90000);
                 }
